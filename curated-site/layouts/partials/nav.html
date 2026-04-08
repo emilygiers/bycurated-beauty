@@ -1,0 +1,12 @@
+<nav>
+  <div class="logo"><a href="/">Cu<span>R</span>ated</a></div>
+  <button class="mobile-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    {{ range .Site.Menus.main }}
+    <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+    {{ end }}
+    <li><a href="/join/" class="nav-cta">Join Us</a></li>
+  </ul>
+</nav>

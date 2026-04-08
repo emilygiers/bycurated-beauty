@@ -1,0 +1,31 @@
+baseURL = "https://curated.netlify.app/"
+languageCode = "en-us"
+title = "CuRated"
+theme = ""
+paginate = 9
+
+[params]
+  tagline = "Beauty, curated for you."
+  description = "Honest reviews, thoughtful routines, and a community that believes great beauty starts with real conversations."
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[menu]
+  [[menu.main]]
+    name = "Blog"
+    url = "/blog/"
+    weight = 1
+  [[menu.main]]
+    name = "Community"
+    url = "/community/"
+    weight = 2
+  [[menu.main]]
+    name = "Shop"
+    url = "/shop/"
+    weight = 3
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 4

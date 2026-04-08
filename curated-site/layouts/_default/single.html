@@ -1,0 +1,13 @@
+{{ define "main" }}
+
+<section class="page-hero">
+  {{ with .Params.tag }}<p class="hero-tag">{{ . }}</p>{{ end }}
+  <h1 class="page-hero-title">{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p class="hero-sub">{{ . }}</p>{{ end }}
+</section>
+
+<div class="page-body">
+  {{ .Content }}
+</div>
+
+{{ end }}

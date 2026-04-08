@@ -1,0 +1,55 @@
+{{ define "main" }}
+
+<section class="page-hero">
+  <p class="hero-tag">The Blog</p>
+  <h1 class="page-hero-title">Stories & <em>Discoveries</em></h1>
+  <p class="hero-sub">Deep dives, honest reviews, and the routines worth trying.</p>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <div class="cat-grid" style="justify-content: center;">
+    <a href="/blog/" class="cat-pill active"><span class="emoji">✨</span>All</a>
+    <a href="/blog/categories/skincare/" class="cat-pill"><span class="emoji">🧴</span>Skincare</a>
+    <a href="/blog/categories/makeup/" class="cat-pill"><span class="emoji">💄</span>Makeup</a>
+    <a href="/blog/categories/self-care/" class="cat-pill"><span class="emoji">🧖‍♀️</span>Self-Care</a>
+    <a href="/blog/categories/haircare/" class="cat-pill"><span class="emoji">💇‍♀️</span>Haircare</a>
+    <a href="/blog/categories/reviews/" class="cat-pill"><span class="emoji">📝</span>Reviews</a>
+    <a href="/blog/categories/wellness/" class="cat-pill"><span class="emoji">🍵</span>Wellness</a>
+  </div>
+</div>
+
+<section class="section">
+  <div class="blog-grid">
+    {{ $gradients := slice
+      "linear-gradient(135deg, #C46B7C 0%, #70000E 100%)"
+      "linear-gradient(135deg, #E5D5C0 0%, #E8AEAD 100%)"
+      "linear-gradient(135deg, #3E2723 0%, #5D3A34 100%)"
+      "linear-gradient(135deg, #70000E 0%, #4C0011 100%)"
+      "linear-gradient(135deg, #E8AEAD 0%, #C46B7C 100%)"
+      "linear-gradient(135deg, #4C0011 0%, #3E2723 100%)"
+    }}
+    {{ $symbols := slice "✦" "❋" "◈" "✧" "◇" "❊" }}
+    {{ range $i, $post := .Pages }}
+    <article class="blog-card reveal">
+      <a href="{{ .Permalink }}" class="blog-card-inner">
+        <div class="blog-card-img" style="background: {{ index $gradients (mod $i 6) }};">
+          {{ index $symbols (mod $i 6) }}
+        </div>
+        <div class="blog-card-content">
+          {{ with .Params.categories }}
+          <span class="card-tag" style="color: var(--ruby);">{{ index . 0 }}</span>
+          {{ end }}
+          <h2 class="blog-card-title">{{ .Title }}</h2>
+          <p class="blog-card-excerpt">{{ .Summary | truncate 120 }}</p>
+          <span class="card-meta" style="color: var(--text-soft);">{{ .ReadingTime }} min read · {{ .Date.Format "January 2, 2006" }}</span>
+        </div>
+      </a>
+    </article>
+    {{ end }}
+  </div>
+
+  {{ template "_internal/pagination.html" . }}
+</section>
+
+{{ end }}

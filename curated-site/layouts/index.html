@@ -1,0 +1,130 @@
+{{ define "main" }}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob blob-1"></div>
+  <div class="hero-blob blob-2"></div>
+  <div class="hero-blob blob-3"></div>
+  <p class="hero-tag">Beauty · Wellness · Community</p>
+  <h1>Beauty,<br><em>curated</em> for you.</h1>
+  <p class="hero-sub">{{ .Site.Params.description }}</p>
+  <div class="hero-cta-group">
+    <a href="/blog/" class="btn btn-primary">Explore the Blog</a>
+    <a href="/community/" class="btn btn-ghost">Join the Community</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    {{ $topics := slice "Skincare" "Clean Beauty" "Haircare" "Wellness" "Self-Care Rituals" "Product Reviews" "Routines" "Body Care" }}
+    {{ range $topics }}
+    <span class="marquee-item">{{ . }} <span class="dot"></span></span>
+    {{ end }}
+    {{ range $topics }}
+    <span class="marquee-item">{{ . }} <span class="dot"></span></span>
+    {{ end }}
+  </div>
+</div>
+
+<!-- LATEST ARTICLES -->
+<section class="section" id="blog">
+  <div class="section-header reveal">
+    <h2 class="section-title">Latest Stories</h2>
+    <a href="/blog/" class="section-link">View All →</a>
+  </div>
+  <div class="articles-grid">
+    {{ $posts := where .Site.RegularPages "Section" "blog" }}
+    {{ $featured := first 3 $posts }}
+    {{ range $i, $post := $featured }}
+    <article class="article-card reveal">
+      <div class="card-img" style="background: {{ index (slice
+        "linear-gradient(135deg, #C46B7C 0%, #70000E 100%)"
+        "linear-gradient(135deg, #E5D5C0 0%, #E8AEAD 100%)"
+        "linear-gradient(135deg, #3E2723 0%, #5D3A34 100%)"
+      ) (mod $i 3) }};">
+        {{ index (slice "✦" "❋" "◈") (mod $i 3) }}
+      </div>
+      <a href="{{ .Permalink }}" class="card-overlay">
+        {{ with .Params.categories }}
+        <span class="card-tag">{{ index . 0 }}</span>
+        {{ end }}
+        <h3 class="card-title">{{ .Title }}</h3>
+        <span class="card-meta">{{ .ReadingTime }} min read · {{ .Date.Format "January 2006" }}</span>
+      </a>
+    </article>
+    {{ end }}
+
+    <!-- Placeholder cards if fewer than 3 posts -->
+    {{ if lt (len $featured) 3 }}
+    {{ range (seq (sub 3 (len $featured))) }}
+    <article class="article-card reveal">
+      <div class="card-img" style="background: linear-gradient(135deg, #E5D5C0 0%, #E8AEAD 100%);">✦</div>
+      <div class="card-overlay">
+        <span class="card-tag">Coming Soon</span>
+        <h3 class="card-title">New stories dropping soon...</h3>
+        <span class="card-meta">Stay tuned</span>
+      </div>
+    </article>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories reveal">
+  <div class="section-header" style="margin-bottom: 2rem;">
+    <h2 class="section-title">Browse Topics</h2>
+  </div>
+  <div class="cat-grid">
+    <a href="/blog/" class="cat-pill active"><span class="emoji">✨</span>All</a>
+    <a href="/blog/categories/skincare/" class="cat-pill"><span class="emoji">🧴</span>Skincare</a>
+    <a href="/blog/categories/makeup/" class="cat-pill"><span class="emoji">💄</span>Makeup</a>
+    <a href="/blog/categories/self-care/" class="cat-pill"><span class="emoji">🧖‍♀️</span>Self-Care</a>
+    <a href="/blog/categories/haircare/" class="cat-pill"><span class="emoji">💇‍♀️</span>Haircare</a>
+    <a href="/blog/categories/clean-beauty/" class="cat-pill"><span class="emoji">🌿</span>Clean Beauty</a>
+    <a href="/blog/categories/reviews/" class="cat-pill"><span class="emoji">📝</span>Reviews</a>
+    <a href="/blog/categories/body-care/" class="cat-pill"><span class="emoji">🛁</span>Body Care</a>
+    <a href="/blog/categories/wellness/" class="cat-pill"><span class="emoji">🍵</span>Wellness</a>
+  </div>
+</div>
+
+<!-- EDITORIAL QUOTE -->
+<section class="editorial-break reveal">
+  <div class="editorial-quote">
+    <blockquote>Beauty begins the moment you decide to be yourself.</blockquote>
+    <cite>— Coco Chanel</cite>
+  </div>
+</section>
+
+<!-- COMMUNITY PREVIEW -->
+<section class="community-section" id="community">
+  <div class="reveal">
+    <p class="hero-tag" style="margin-bottom: 1rem;">Coming Soon</p>
+    <h2 class="section-title">A Space That's <em>Yours</em></h2>
+    <p class="hero-sub" style="margin: 1rem auto 0; max-width: 520px;">Share your routines, discover what works, and connect with people who care about beauty the way you do.</p>
+  </div>
+  <div class="community-card-row">
+    <div class="community-card reveal">
+      <div class="cc-icon">💬</div>
+      <h3 class="cc-title">Discussions</h3>
+      <p class="cc-desc">Ask questions, share tips, and get honest advice from real people — no sponsored nonsense.</p>
+    </div>
+    <div class="community-card reveal">
+      <div class="cc-icon">⭐</div>
+      <h3 class="cc-title">Reviews</h3>
+      <p class="cc-desc">Real reviews from real people. Find out what actually works before you buy.</p>
+    </div>
+    <div class="community-card reveal">
+      <div class="cc-icon">🌙</div>
+      <h3 class="cc-title">Routines</h3>
+      <p class="cc-desc">Share your morning & evening routines and discover new rituals to try.</p>
+    </div>
+  </div>
+</section>
+
+{{ end }}

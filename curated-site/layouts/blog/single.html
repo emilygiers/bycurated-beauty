@@ -1,0 +1,74 @@
+{{ define "main" }}
+
+<article class="article-page">
+  <header class="article-header">
+    <div class="article-header-inner">
+      {{ with .Params.categories }}
+      <span class="card-tag" style="color: var(--ruby); margin-bottom: 1rem; display: inline-block;">{{ index . 0 }}</span>
+      {{ end }}
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{ with .Params.subtitle }}
+      <p class="article-subtitle">{{ . }}</p>
+      {{ end }}
+      <div class="article-meta">
+        <span>{{ .Date.Format "January 2, 2006" }}</span>
+        <span class="meta-sep">·</span>
+        <span>{{ .ReadingTime }} min read</span>
+        {{ with .Params.author }}
+        <span class="meta-sep">·</span>
+        <span>By {{ . }}</span>
+        {{ end }}
+      </div>
+    </div>
+  </header>
+
+  <div class="article-hero-img" style="background: linear-gradient(135deg, #C46B7C 0%, #70000E 100%);">
+    <span class="article-hero-symbol">✦</span>
+  </div>
+
+  <div class="article-body">
+    {{ .Content }}
+  </div>
+
+  <!-- Tags -->
+  {{ with .Params.tags }}
+  <div class="article-tags">
+    {{ range . }}
+    <a href="/blog/tags/{{ . | urlize }}/" class="tag-pill">{{ . }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <!-- Share -->
+  <div class="article-share">
+    <span class="share-label">Share this story</span>
+    <div class="share-links">
+      <a href="https://twitter.com/intent/tweet?url={{ .Permalink }}&text={{ .Title }}" target="_blank" rel="noopener">Twitter</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ .Permalink }}" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://pinterest.com/pin/create/button/?url={{ .Permalink }}&description={{ .Title }}" target="_blank" rel="noopener">Pinterest</a>
+    </div>
+  </div>
+
+  <!-- Related posts -->
+  {{ $related := .Site.RegularPages.Related . | first 3 }}
+  {{ with $related }}
+  <section class="related-posts">
+    <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">You Might Also Like</h2>
+    <div class="blog-grid" style="max-width: 900px; margin: 0 auto;">
+      {{ range . }}
+      <article class="blog-card reveal">
+        <a href="{{ .Permalink }}" class="blog-card-inner">
+          <div class="blog-card-img" style="background: linear-gradient(135deg, #E5D5C0 0%, #E8AEAD 100%);">❋</div>
+          <div class="blog-card-content">
+            <h2 class="blog-card-title">{{ .Title }}</h2>
+            <span class="card-meta" style="color: var(--text-soft);">{{ .ReadingTime }} min read</span>
+          </div>
+        </a>
+      </article>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+</article>
+
+{{ end }}
