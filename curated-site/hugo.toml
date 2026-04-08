@@ -1,6 +1,7 @@
-baseURL = "https://curated.netlify.app/"
+baseURL = "https://bycurated.netlify.app/"
 languageCode = "en-us"
 title = "CuRated"
+uglyURLs = false
 
 [pagination]
   pagerSize = 9
